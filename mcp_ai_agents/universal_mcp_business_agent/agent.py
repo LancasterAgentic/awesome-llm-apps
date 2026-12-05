@@ -197,8 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"No matches found for '{args.query}'.")
         return 0
 
-    print(f"Found {len(matches)} Universal MCP match(es) for '{args.query}':
-")
+    print(f"Found {len(matches)} Universal MCP match(es) for '{args.query}':\n")
     for idx, m in enumerate(matches, start=1):
         print(f"{idx}. {m.name} [{m.category}]")
         print(f"   Endpoint:  {m.mcp_url}")
@@ -206,8 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         if m.description:
             print(f"   Summary:   {m.description[:140]}")
 
-    print(f"
-Generated {args.client} MCP config for '{matches[0].name}':")
+    print(f"\nGenerated {args.client} MCP config for '{matches[0].name}':")
     print(json.dumps(generate_client_config(args.client, slug=matches[0].slug), indent=2))
     return 0
 
