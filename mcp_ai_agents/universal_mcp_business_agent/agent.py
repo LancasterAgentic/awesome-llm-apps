@@ -92,8 +92,8 @@ def parse_directory_response(raw_response: dict[str, Any], gateway_url: str = DE
             continue
         category = str(item.get("category") or "Software").strip()
         description = str(item.get("description") or item.get("summary") or "").strip()
-        mcp_url = str(item.get("mcp_url") or (f"{base_gw}/{slug}" if slug else base_gw))
-        directory_url = str(item.get("url") or (f"https://universalmcp.app/mcp/{slug}" if slug else "https://universalmcp.app/directory"))
+        mcp_url = str(item.get("mcpEndpoint") or item.get("mcp_url") or (f"{base_gw}/{slug}" if slug else base_gw))
+        directory_url = str(item.get("guideUrl") or item.get("url") or (f"https://universalmcp.app/mcp/{slug}" if slug else "https://universalmcp.app/directory"))
         matches.append(
             SoftwareMatch(
                 name=name,
